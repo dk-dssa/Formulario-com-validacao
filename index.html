@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <style> body {
+      background: linear-gradient(135deg, #0044ff, #0099ff);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    .gender {
+      display: flex;
+      justify-content: space-around;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+    </style>
+</head>
+<body>
+     
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Criar conta</h2>
+    <form id="formCadastro">
+      <div class="form-group">
+        <label for="primeiroNome">Primeiro nome</label>
+        <input type="text" id="primeiroNome" name="primeiroNome" required>
+      </div>
+
+      <div class="form-group">
+        <label for="sobrenome">Sobrenome</label>
+        <input type="text" id="sobrenome" name="sobrenome" required>
+      </div>
+
+      <div class="form-group">
+        <label for="telefone">Número de telefone</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(xx) xxxxx-xxxx" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Endereço de e-mail</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" minlength="6" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarSenha">Confirmar senha</label>
+        <input type="password" id="confirmarSenha" name="confirmarSenha" required>
+      </div>
+
+      <div class="gender">
+        <label><input type="radio" name="genero" value="feminino" required> Feminino</label>
+        <label><input type="radio" name="genero" value="masculino"> Masculino</label>
+      </div>
+
+      <button type="submit">Criar conta</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('formCadastro').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const senha = document.getElementById('senha').value;
+      const confirmar = document.getElementById('confirmarSenha').value;
+      if (senha !== confirmar) {
+        alert('As senhas não coincidem!');
+        return;
+      }
+      alert('Conta criada com sucesso!');
+    });
+  </script>
+    
+</body>
+</html>
